@@ -4,7 +4,7 @@ This fork packages upstream [tenstorrent/tt-npe](https://github.com/tenstorrent/
 
 ## What the package holds
 
-`conda/recipe.yaml` builds this checkout with conda-forge's Clang 20, libc++, and a glibc 2.34 sysroot, and installs:
+The [Conda recipe](conda/recipe.yaml) defines the compiler, sysroot, and package tests. It installs:
 
 - `libtt_npe.so`, with the `libfmt` and `libsimdjson` that tt-npe's CMake fetches, in `lib/`;
 - `tt_npe_pybind` and upstream's `tt_npe.py`, `npe_analyze_noc_trace_dir.py`, and `fabric_post_process.py` as importable modules in `site-packages`, so no `PYTHONPATH` is needed;
@@ -26,6 +26,6 @@ git push
 gh workflow run conda.yaml -f publish=true
 ```
 
-The run builds and tests the package, then publishes it as the release `v<version>-conda.<number>`, from the recipe's version and build number, with the package as its only asset, and prints its URL and sha256. `conda.yaml` installs the latest pixi, runs the rattler-build it pins with `pixi exec`, and follows each action's version tag, as tt-scope's [versions in CI](https://github.com/Stanley5249/tt-scope/blob/main/docs/architecture.md#versions-in-ci) describes. tt-scope pins the release's URL and sha256 in `pyproject.toml`.
+The [Conda workflow](.github/workflows/conda.yaml) builds and tests the package, then publishes it as the release `v<version>-conda.<number>`, from the recipe's version and build number, with the package as its only asset, and prints its URL and sha256. `conda.yaml` installs the latest pixi, runs the rattler-build it pins with `pixi exec`, and follows each action's version tag, as tt-scope's [versions in CI](https://github.com/Stanley5249/tt-scope/blob/main/docs/architecture.md#versions-in-ci) describes. Use the published asset URL and SHA-256 when updating the tt-scope pin.
 
 Upstream's own workflows are disabled in this fork, and `conda.yaml` is its only CI. Each would repeat a guarantee that holds elsewhere: `Build & Test - Ubuntu` builds and unit-tests the same C++ that upstream's CI tests on each commit, and the conda build compiles it again and models a workload; `spdx-license-check` checks upstream's headers, which upstream checks, and an unpinned third-party action; community labeling serves upstream's issue tracker.
