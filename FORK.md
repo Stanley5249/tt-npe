@@ -2,6 +2,8 @@
 
 This fork packages upstream [tenstorrent/tt-npe](https://github.com/tenstorrent/tt-npe), the Tenstorrent NoC performance estimator, as one conda package for linux-64, so [tt-scope](https://github.com/Stanley5249/tt-scope) can install it with pixi instead of cloning and building it. The source is upstream's; the fork adds only `conda/`, `.github/workflows/conda.yaml`, and this file.
 
+Use the [`tenstorrent` skill](https://github.com/Stanley5249/tt-skills/blob/main/skills/tenstorrent/SKILL.md) for memory limits during offline analysis. Review changes to fork documentation with `unslop` when available.
+
 ## What the package holds
 
 The [Conda recipe](conda/recipe.yaml) defines the compiler, sysroot, and package tests. It installs:
